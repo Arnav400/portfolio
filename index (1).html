@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnav Sen - Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            background: linear-gradient(to bottom, #0a0a23 0%, #000000 100%);
+            color: #e5e7eb;
+        }
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+        }
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+        }
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+        }
+        .section-header {
+            border-bottom: 2px solid #4b5563;
+        }
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #1f2937;
+            border: 1px solid #4b5563;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+        .project-image {
+            transition: box-shadow 0.3s ease;
+        }
+        .project-card:hover .project-image {
+            box-shadow: 0 0 15px rgba(165, 180, 252, 0.4);
+        }
+        .skill-tag {
+            background-color: #374151;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            margin: 0.25rem;
+            color: #a5b4fc;
+            font-size: 1rem;
+            transition: box-shadow 0.3s ease;
+        }
+        .skill-tag:hover {
+            box-shadow: 0 0 10px rgba(165, 180, 252, 0.3);
+        }
+        .star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.1'%3E%3Ccircle cx='6' cy='20' r='1'/%3E%3Ccircle cx='26' cy='6' r='1'/%3E%3Ccircle cx='50' cy='50' r='1'/%3E%3Ccircle cx='74' cy='6' r='1'/%3E%3Ccircle cx='94' cy='20' r='1'/%3E%3Ccircle cx='6' cy='80' r='1'/%3E%3Ccircle cx='26' cy='94' r='1'/%3E%3Ccircle cx='50' cy='50' r='1'/%3E%3Ccircle cx='74' cy='94' r='1'/%3E%3Ccircle cx='94' cy='80' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.8;
+        }
+        .nav-menu {
+            display: flex;
+            transition: all 0.3s ease;
+        }
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: #a5b4fc;
+        }
+        .nav-menu.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #1f2937;
+            padding: 1rem;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+            .nav-menu li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+    <div class="star-field"></div>
+    <nav class="bg-gray-900 shadow-md fixed w-full z-10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-indigo-400">Arnav Sen</h1>
+            <div class="hamburger">
+                <i class="fas fa-bars fa-2x"></i>
+            </div>
+            <ul class="nav-menu flex space-x-6 md:space-x-6">
+                <li><a href="#about" class="hover:text-indigo-400">About</a></li>
+                <li><a href="#education" class="hover:text-indigo-400">Education</a></li>
+                <li><a href="#experience" class="hover:text-indigo-400">Experience</a></li>
+                <li><a href="#projects" class="hover:text-indigo-400">Projects</a></li>
+                <li><a href="#skills" class="hover:text-indigo-400">Skills</a></li>
+                <li><a href="#achievements" class="hover:text-indigo-400">Achievements</a></li>
+                <li><a href="#contact" class="hover:text-indigo-400">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section id="about" class="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-900 to-purple-900 text-white pt-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">Arnav Sen</h1>
+            <p class="text-xl mb-6">Computer Engineering Student | Full-Stack Developer | Innovator</p>
+            <p class="mb-8">Noida, Uttar Pradesh, India</p>
+            <div class="flex justify-center space-x-6">
+                <a href="mailto:arnavsen999@gmail.com" class="text-white hover:text-indigo-300"><i class="fas fa-envelope fa-2x"></i></a>
+                <a href="https://www.linkedin.com/in/arnavsen2468/" target="_blank" class="text-white hover:text-indigo-300"><i class="fab fa-linkedin fa-2x"></i></a>
+                <a href="https://github.com/Arnav400" target="_blank" class="text-white hover:text-indigo-300"><i class="fab fa-github fa-2x"></i></a>
+            </div>
+        </div>
+    </section>
+    <section id="education" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 section-header pb-2 text-indigo-300">Education</h2>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-white">B.Tech in Computer Engineering</h3>
+                    <p class="text-gray-400">Thapar Institute of Engineering and Technology, Patiala, Punjab</p>
+                    <p class="text-gray-400">Expected Graduation: 2026 | CGPA: 8.92</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="experience" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 section-header pb-2 text-indigo-300">Experience</h2>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-white">Software Developer Intern</h3>
+                    <p class="text-gray-400">Vehere Interactive Pvt Ltd, Delhi, NCR | June 2024 – July 2024</p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                        <li>Developed and deployed a user-friendly HR website using Microsoft SharePoint, incorporating feedback from over 30 employees.</li>
+                        <li>Centralized HR documents, reducing employee inquiries by 40% and improving team productivity.</li>
+                        <li><a href="https://drive.google.com/file/d/1kLE48yLxqrFHEdKXSqN60DE1jwx5KoNc/view?usp=sharing" target="_blank" class="text-indigo-400 hover:underline">View Internship Document</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="projects" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 section-header pb-2 text-indigo-300">Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="project-card p-6 rounded-lg shadow-md">
+                    <img src="./photos/1.jpeg.png" alt="MovieMate Project Image" class="project-image w-full h-48 object-cover mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-2 text-white"><a href="https://moivemateee.netlify.app/" target="_blank" class="text-indigo-400 hover:underline">MovieMate</a></h3>
+                    <p class="text-gray-400 mb-4">React, Tailwind CSS, Appwrite, TMDB API | <a href="https://github.com/Arnav400/MovieMate" target="_blank" class="text-indigo-400 hover:underline">GitHub</a> | 2024</p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                        <li>Developed ‘MovieMate,’ a movie search platform with search and filtering capabilities, enabling users to query over 1 million movies and TV shows.</li>
+                        <li>Integrated TMDB API for real-time movie data and Appwrite for backend management.</li>
+                        <li>Created a ‘Trending’ list using asynchronous state management, improving engagement by 30%.</li>
+                    </ul>
+                </div>
+                <div class="project-card p-6 rounded-lg shadow-md">
+                    <img src="./photos/photos6.png" alt="HealthConnect Project Image" class="project-image w-full h-48 object-cover mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-2 text-white"><a href="https://codes-2.onrender.com/" target="_blank" class="text-indigo-400 hover:underline">HealthConnect</a></h3>
+                    <p class="text-gray-400 mb-4">React, Node.js, Express, MongoDB, Razorpay API | <a href="https://github.com/Arnav400/HealthConnect" target="_blank" class="text-indigo-400 hover:underline">GitHub</a> | 2025</p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                        <li>Developed ‘HealthConnect,’ a full-stack web application designed to streamline the medical appointment process for doctors and patients.</li>
+                        <li>Features secure, role-based user authentication, online appointment booking, and integrated payments via Razorpay.</li>
+                        <li>Provides personalized dashboards for managing schedules and tracking appointment history.</li>
+                    </ul>
+                </div>
+                <div class="project-card p-6 rounded-lg shadow-md">
+                    <img src="./photos/2.jpeg.png" alt="Focus Flow Project Image" class="project-image w-full h-48 object-cover mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-2 text-white"><a href="https://visionary-treacle-dd7524.netlify.app/" target="_blank" class="text-indigo-400 hover:underline">Focus Flow</a></h3>
+                    <p class="text-gray-400 mb-4">React, HTML, CSS, JavaScript | <a href="https://github.com/Arnav400/Focus_Flow_arnav" target="_blank" class="text-indigo-400 hover:underline">GitHub</a> | 2024</p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                        <li>Developed ‘Focus Flow,’ a customizable Pomodoro timer app with interactive UI/UX, increasing productivity by 25%.</li>
+                    </ul>
+                </div>
+                <div class="project-card p-6 rounded-lg shadow-md">
+                    <img src="./photos/3.jpeg.png" alt="Add to Cart Project Image" class="project-image w-full h-48 object-cover mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-2 text-white"><a href="https://github.com/Arnav400/Add_to_Cart" target="_blank" class="text-indigo-400 hover:underline">Add to Cart</a></h3>
+                    <p class="text-gray-400 mb-4">HTML, CSS, JavaScript, Firebase Realtime Database | June 2024</p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                        <li>Designed a collaborative shopping cart using Firebase Realtime Database, enabling real-time updates across users.</li>
+                    </ul>
+                </div>
+                <div class="project-card p-6 rounded-lg shadow-md">
+                    <img src="./photos/4.jpeg.png" alt="Speech Enhancement AI Project Image" class="project-image w-full h-48 object-cover mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-2 text-white"><a href="https://stalwart-cat-219ed2.netlify.app/" target="_blank" class="text-indigo-400 hover:underline">Speech Enhancement AI</a></h3>
+                    <p class="text-gray-400 mb-4">WebSpeech API, NLP | 2025</p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                        <li>Developed 'Speech Enhancement AI', a real-time speech enhancement and stuttering removal app using WebSpeech API and NLP techniques, improving clarity by 90%.</li>
+                    </ul>
+                </div>
+                <div class="project-card p-6 rounded-lg shadow-md">
+                    <img src="./photos/5.jpeg.png" alt="Quantum Pass Project Image" class="project-image w-full h-48 object-cover mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-2 text-white"><a href="https://arnav400.github.io/QuantumPass/" target="_blank" class="text-indigo-400 hover:underline">Quantum Pass</a></h3>
+                    <p class="text-gray-400 mb-4">HTML, CSS, JavaScript | 2025</p>
+                    <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                        <li>Developed 'Quantum Pass', a simple password generator.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="skills" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 section-header pb-2 text-indigo-300">Technical Skills</h2>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Programming Languages</h3>
+                    <div class="flex flex-wrap">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Technologies/Frameworks</h3>
+                    <div class="flex flex-wrap">
+                        <span class="skill-tag">Bootstrap</span>
+                        <span class="skill-tag">Firebase</span>
+                        <span class="skill-tag">ReactJS</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Appwrite</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Concepts</h3>
+                    <div class="flex flex-wrap">
+                        <span class="skill-tag">Object-Oriented Programming</span>
+                        <span class="skill-tag">CSS Grid</span>
+                        <span class="skill-tag">CSS Flexbox</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Developer Tools</h3>
+                    <div class="flex flex-wrap">
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">CodeSandbox</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">WebStorm</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Relevant Coursework</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                        <span class="skill-tag">Data Structures and Algorithms</span>
+                        <span class="skill-tag">Operating Systems</span>
+                        <span class="skill-tag">Database Management Systems</span>
+                        <span class="skill-tag">Object-Oriented Programming</span>
+                        <span class="skill-tag">Programming in C/C++</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="achievements" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 section-header pb-2 text-indigo-300">Achievements</h2>
+            <ul class="list-disc ml-6 space-y-4 text-gray-300">
+                <li><strong class="text-indigo-300">Bronze Medalist in Branch (First Year) (2022–2023)</strong> — Achieved a CGPA of <strong>9.74</strong> among 300+ students; awarded a certificate from the Director. <a href="https://drive.google.com/file/d/1VaSfkjMPLW0kHwFxW-B11N1JMA8bSapX/view?usp=sharing" target="_blank" class="text-indigo-400 hover:underline">link</a></li>
+                <li><strong class="text-indigo-300">Merit Scholarship (INR 3.4L)</strong> — Awarded to the top 3% of students for outstanding academic performance.</li>
+                <li><strong class="text-indigo-300">Innovate 2025 Finalist</strong> — Developed a real-time speech enhancement and stuttering removal application, improving clarity by 70%.</li>
+                <li><strong class="text-indigo-300">Prompt Engineering Certified</strong> — Completed “Prompt Engineering for Developers” by DeepLearning.AI. <a href="https://learn.deeplearning.ai/accomplishments/9f4f5f1a-6108-4bd1-8abc-bce15f939ab8?usp=sharing" target="_blank" class="text-indigo-400 hover:underline">link</a></li>
+                <li><strong class="text-indigo-300">Ericsson Edge Academia Program (2025)</strong> — Ranked among the Top 500 out of 16,000+ applicants across India, SEA, and Oceania after completing a 6-month program on 5G, IoT, AI/ML, and Telecom. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7324885117200470016/" target="_blank" class="text-indigo-400 hover:underline">link</a></li>
+                <li><strong class="text-indigo-300">Introduction to Generative Artificial Intelligence, Amazon Web Services (AWS)</strong> — <a href="https://drive.google.com/file/d/1JSOC1zDkHyC11S-Lad0dEoQyKyPw7HVX/view?usp=sharing" target="_blank" class="text-indigo-400 hover:underline">link</a></li>
+            </ul>
+        </div>
+    </section>
+    <section id="contact" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-8 section-header pb-2 text-indigo-300">Get in Touch</h2>
+            <p class="mb-6 text-gray-300">Feel free to reach out for collaborations or opportunities!</p>
+            <p class="mb-4 text-gray-300">Phone: +91-9319410303</p>
+            <p class="mb-4 text-gray-300">Email: <a href="mailto:arnavsen999@gmail.com" class="text-indigo-400 hover:underline">arnavsen999@gmail.com</a></p>
+            <div class="flex justify-center space-x-6 mt-6">
+                <a href="https://www.linkedin.com/in/arnavsen2468/" target="_blank" class="text-indigo-400 hover:text-indigo-200"><i class="fab fa-linkedin fa-2x"></i></a>
+                <a href="https://github.com/Arnav400" target="_blank" class="text-indigo-400 hover:text-indigo-200"><i class="fab fa-github fa-2x"></i></a>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-indigo-900 text-white py-4 text-center">
+        <p>© 2025 Arnav Sen. All rights reserved.</p>
+    </footer>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
